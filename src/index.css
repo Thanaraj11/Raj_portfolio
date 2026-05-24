@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Global Cyber-Galaxy Design System Variables */
+:root {
+  --font-sans: 'Poppins', 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ST.Dev Immersive Cyber Theme (Dark Slate + Glowing Neon) */
+  --bg-color: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --accent-cyan: #22d3ee;
+  --accent-purple: #a855f7;
+  --accent-indigo: #6366f1;
+  
+  --card-bg: rgba(46, 66, 111, 0.55);
+  --card-border: rgba(34, 211, 238, 0.15);
+  --card-hover-border: rgba(34, 211, 238, 0.35);
+  --card-shadow-glow: rgba(34, 211, 238, 0.08);
+  
+  --nav-bg: rgba(2, 6, 23, 0.7);
+  
+  /* Project Details Theme (Now adapting beautifully into dark-lab galaxy styling!) */
+  --lt-bg: #0b0f19;
+  --lt-card-bg: rgba(15, 23, 42, 0.8);
+  --lt-border: rgba(34, 211, 238, 0.15);
+  --lt-text-primary: #f8fafc;
+  --lt-text-secondary: #cbd5e1;
+  --lt-text-muted: #94a3b8;
+  --lt-shadow: 0 10px 40px -10px rgba(6, 182, 212, 0.15);
+  --lt-accent: #22d3ee;
+  --lt-accent-hover: #06b6d4;
+  --lt-accent-bg: rgba(6, 182, 212, 0.12);
+}
+
+/* Base resets & styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* 1. Immersive Deep-Slate Gradient Canvas */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at top, #1e293b 0%, #0f172a 45%, #020617 100%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* 2. Cyber glowing galaxy point lights */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.14), transparent 32%),
+    radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.10), transparent 34%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Custom Webkit scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border: 2px solid #020617;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Global Sections & Layout constraints */
+section {
+  padding: 6.5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* Headings typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Utility headings components */
+.section-header {
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  background-color: rgba(15, 23, 42, 0.7);
+  color: var(--accent-cyan);
+  margin-bottom: 1rem;
+}
+
+.section-title-large {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 0.5rem;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 650px;
+  margin: 0.75rem auto 0 auto;
+}
+
+/* Dynamic grid systems */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 968px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  section {
+    padding: 4.5rem 1.5rem;
+  }
+}
+
+/* Premium card with backdrop blurs */
+.custom-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-hover-border);
+  box-shadow: var(--card-shadow-glow);
+}
+
+/* Buttons style redressing */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  font-family: var(--font-sans);
+}
+
+/* ST.Dev linear gradient button */
+.btn-primary {
+  background: linear-gradient(to right, var(--accent-cyan), var(--accent-indigo));
+  color: #020617;
+  border: none;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(34, 211, 238, 0.45);
+}
+
+/* Cyan Outlined button */
+.btn-outline {
+  background-color: rgba(15, 23, 42, 0.6);
+  color: #cffafe;
+  border: 1.5px solid rgba(34, 211, 238, 0.35);
+}
+
+.btn-outline:hover {
+  border-color: rgba(34, 211, 238, 0.6);
+  color: var(--accent-cyan);
+  background-color: rgba(15, 23, 42, 0.9);
+  transform: translateY(-2px);
+}
+
+/* Purple Outlined button */
+.btn-outline-purple {
+  background-color: rgba(15, 23, 42, 0.6);
+  color: #f3e8ff;
+  border: 1.5px solid rgba(168, 85, 247, 0.35);
+}
+
+.btn-outline-purple:hover {
+  border-color: rgba(168, 85, 247, 0.6);
+  color: #e9d5ff;
+  background-color: rgba(15, 23, 42, 0.9);
+  transform: translateY(-2px);
+}
+
+.btn-link {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-link:hover {
+  color: #ffffff;
+}
+
+.btn-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--accent-cyan);
+  transform-origin: bottom right;
+  transition: transform 0.2s ease-out;
+}
+
+.btn-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Micro-animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Skill pills mapping */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  background-color: rgba(15, 23, 42, 0.7);
+  color: var(--text-secondary);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.skill-pill:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.skill-pill svg {
+  color: var(--accent-cyan);
+  width: 15px;
+  height: 15px;
+}
